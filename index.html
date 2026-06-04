@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Particles - Interactive Particle Explosion Effect</title>
+  <meta name="description" content="A visually stunning, high-performance interactive particle explosion effect built with HTML5 Canvas, CSS, and vanilla JavaScript.">
+  
+  <!-- Modern Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full-screen Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Interactive Controls Overlay (HUD) -->
+  <div id="hud-overlay">
+    
+    <!-- Real-time Stats -->
+    <div id="stats-panel" class="glass-card">
+      <div class="stat-item">
+        <span class="stat-label">FPS</span>
+        <span id="fps-val" class="stat-value">60</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">Particles</span>
+        <span id="particles-val" class="stat-value">0</span>
+      </div>
+    </div>
+
+    <!-- Toggle HUD Button -->
+    <button id="toggle-hud-btn" class="glass-btn" title="Toggle Controls HUD (Press 'H')">
+      <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>Settings</span>
+    </button>
+
+    <!-- Main Settings Card -->
+    <div id="settings-card" class="glass-card">
+      <div class="card-header">
+        <h2>Cosmic Engine</h2>
+        <p>Interactive Particle Physics Simulator</p>
+      </div>
+
+      <div class="card-body">
+        
+        <!-- Preset Selector -->
+        <div class="control-group">
+          <label for="preset-select">Physics Preset</label>
+          <div class="select-wrapper">
+            <select id="preset-select">
+              <option value="cosmic-nova">Cosmic Nova (Default)</option>
+              <option value="supernova">Supernova (Heavy & Slow)</option>
+              <option value="fireworks">Sparkling Fireworks</option>
+              <option value="nebula-dust">Nebula Dust (Floating)</option>
+              <option value="cyber-trail">Cyber Trail (Frictionless)</option>
+              <option value="gravity-well">Gravity Well (High Gravity)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Color Theme -->
+        <div class="control-group">
+          <label for="theme-select">Color Theme</label>
+          <div class="select-wrapper">
+            <select id="theme-select">
+              <option value="neon-cyber">Neon Cyberpunk</option>
+              <option value="cosmic-fire">Cosmic Fire</option>
+              <option value="frozen-aurora">Frozen Aurora</option>
+              <option value="magic-forest">Magic Forest</option>
+              <option value="gold-luxury">Luxury Gold</option>
+              <option value="random-rainbow">Random Rainbow</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Particle Count Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-count">Particles Per Click</label>
+            <span id="val-count" class="control-value">1,500</span>
+          </div>
+          <input type="range" id="slider-count" min="100" max="4000" step="100" value="1500">
+        </div>
+
+        <!-- Max Speed Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-speed">Initial Velocity</label>
+            <span id="val-speed" class="control-value">12</span>
+          </div>
+          <input type="range" id="slider-speed" min="2" max="25" step="1" value="12">
+        </div>
+
+        <!-- Particle Size Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-size">Max Particle Size</label>
+            <span id="val-size" class="control-value">4.0px</span>
+          </div>
+          <input type="range" id="slider-size" min="1" max="15" step="0.5" value="4">
+        </div>
+
+        <!-- Gravity Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-gravity">Gravity (Y-pull)</label>
+            <span id="val-gravity" class="control-value">0.15</span>
+          </div>
+          <input type="range" id="slider-gravity" min="-0.5" max="1.5" step="0.05" value="0.15">
+        </div>
+
+        <!-- Friction Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-friction">Friction (Air Resistance)</label>
+            <span id="val-friction" class="control-value">0.96</span>
+          </div>
+          <input type="range" id="slider-friction" min="0.90" max="0.99" step="0.01" value="0.96">
+        </div>
+
+        <!-- Decay Slider -->
+        <div class="control-group">
+          <div class="label-val-row">
+            <label for="slider-decay">Decay Rate (Fading)</label>
+            <span id="val-decay" class="control-value">0.015</span>
+          </div>
+          <input type="range" id="slider-decay" min="0.005" max="0.04" step="0.001" value="0.015">
+        </div>
+
+        <!-- Glow Toggle -->
+        <div class="toggle-group">
+          <span class="toggle-label">Glow / Bloom Bloom Blend</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-glow" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Audio Toggle -->
+        <div class="toggle-group">
+          <span class="toggle-label">Cosmic Twinkle Sound</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-audio" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        <button id="clear-btn" class="secondary-btn">Clear Screen</button>
+        <button id="demo-btn" class="primary-btn">Auto Demo</button>
+      </div>
+    </div>
+
+    <!-- Instruction Helper Toast -->
+    <div id="instruction-toast">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 16v-4"></path>
+        <path d="M12 8h.01"></path>
+      </svg>
+      <span>Click anywhere to explode. Drag for trails. Press <strong>H</strong> to hide settings.</span>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
